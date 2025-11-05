@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard • Study Circle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body onload="fetchGroups()">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <h1>Study Circle</h1>
+      </div>
+      <div class="nav">
+        <a class="btn btn--ghost" href="profile.html">Profile</a>
+        <button class="btn btn--primary" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="form" style="margin-bottom: 20px">
+        <h2>Create a Study Group</h2>
+        <input
+          id="group-name"
+          class="input"
+          type="text"
+          placeholder="Group Name"
+        />
+        <input
+          id="course-name"
+          class="input"
+          type="text"
+          placeholder="Course Name"
+        />
+        <input
+          id="course-code"
+          class="input"
+          type="text"
+          placeholder="Course Code"
+        />
+        <textarea
+          id="group-description"
+          class="input"
+          placeholder="Group Description"
+        ></textarea>
+        <input
+          id="study-topics"
+          class="input"
+          type="text"
+          placeholder="Study Topics (comma separated)"
+        />
+        <input
+          id="group-capacity"
+          class="input"
+          type="number"
+          placeholder="Max Members"
+        />
+        <input
+          id="meeting-schedule"
+          class="input"
+          type="text"
+          placeholder="Meeting Schedule (e.g. Fri 3pm)"
+        />
+        <input
+          id="meeting-location"
+          class="input"
+          type="text"
+          placeholder="Meeting Location"
+        />
+
+        <div style="margin-top: 10px">
+          <label
+            ><input type="radio" name="privacy" value="public" checked />
+            Public</label
+          >
+          <label style="margin-left: 20px"
+            ><input type="radio" name="privacy" value="private" />
+            Private</label
+          >
+        </div>
+
+        <button class="btn btn--primary" onclick="createGroup(event)">
+          Create Group
+        </button>
+      </section>
+
+      <section>
+        <h2>Available Study Groups</h2>
+        <div id="group-list" class="group-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

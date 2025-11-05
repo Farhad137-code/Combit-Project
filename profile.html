@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile • Study Circle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body onload="loadProfile()">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <h1>Study Circle</h1>
+      </div>
+      <div class="nav">
+        <a class="btn btn--ghost" href="dashboard.html">Dashboard</a>
+        <button class="btn btn--primary" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="profile-card">
+        <h2>Your Profile</h2>
+        <p><strong>Name:</strong> <span id="profile-name"></span></p>
+        <p><strong>Email:</strong> <span id="profile-email"></span></p>
+        <p>
+          <strong>University:</strong> <span id="profile-university"></span>
+        </p>
+        <p><strong>Semester:</strong> <span id="profile-semester"></span></p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

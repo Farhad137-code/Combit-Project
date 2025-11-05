@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Groups • Study Circle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <h1>Study Circle</h1>
+      </div>
+      <div class="nav">
+        <a class="btn btn--ghost" href="dashboard.html">Dashboard</a>
+        <a class="btn btn--primary" href="login.html" onclick="logout()"
+          >Logout</a
+        >
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="section-title">
+        <h3>Create Study Group</h3>
+        <div></div>
+      </div>
+
+      <div style="display: flex; gap: 16px; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 320px">
+          <div class="form">
+            <input id="groupName" class="input" placeholder="Group Name" />
+            <input
+              id="courseName"
+              class="input"
+              placeholder="Course Name"
+              style="margin-top: 8px"
+            />
+            <input
+              id="courseCode"
+              class="input"
+              placeholder="Course Code"
+              style="margin-top: 8px"
+            />
+            <textarea
+              id="description"
+              class="input"
+              placeholder="Short description"
+              style="margin-top: 8px; height: 90px"
+            ></textarea>
+            <div style="display: flex; gap: 8px; margin-top: 8px">
+              <input
+                id="capacity"
+                class="input"
+                placeholder="Max members (3–10)"
+                type="number"
+              />
+              <input
+                id="schedule"
+                class="input"
+                placeholder="Meeting days/time"
+              />
+            </div>
+            <input
+              id="location"
+              class="input"
+              placeholder="Location (e.g., Library L2)"
+              style="margin-top: 8px"
+            />
+            <select id="type" class="input" style="margin-top: 8px">
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+            <button
+              class="btn btn--primary"
+              style="width: 100%; margin-top: 12px"
+              onclick="createGroup()"
+            >
+              Create Group
+            </button>
+          </div>
+        </div>
+
+        <div style="flex: 1; min-width: 320px">
+          <div
+            style="
+              margin-bottom: 10px;
+              display: flex;
+              gap: 8px;
+              align-items: center;
+            "
+          >
+            <input
+              id="searchGroup"
+              class="input"
+              placeholder="Search groups by course or code"
+            />
+            <button class="btn btn--ghost" onclick="searchGroups()">
+              Search
+            </button>
+          </div>
+
+          <h3>All Available Groups</h3>
+          <div id="allGroups" style="margin-top: 8px" class="grid"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>© 2025 Study Circle</p>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js"></script>
+    <script src="app.js"></script>
+    <script>
+      function searchGroups() {
+        const q = document
+          .getElementById("searchGroup")
+          .value.trim()
+          .toLowerCase();
+        // simple client-side search by text (reloading all groups will still show)
+        const all = document.querySelectorAll("#allGroups .group-card");
+        all.forEach((card) => {
+          const text = card.innerText.toLowerCase();
+          card.style.display = text.includes(q) ? "block" : "none";
+        });
+      }
+      // initial load is handled by app.js (loadAllGroups)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login • Study Circle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <h1>Study Circle</h1>
+      </div>
+      <div class="nav">
+        <a class="btn btn--ghost" href="index.html">Home</a>
+        <a class="btn btn--ghost" href="register.html">Register</a>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="form">
+        <h2>Login</h2>
+        <input
+          type="email"
+          id="login-email"
+          class="input"
+          placeholder="Email Address"
+        />
+        <input
+          type="password"
+          id="login-password"
+          class="input"
+          placeholder="Password"
+        />
+        <button class="btn btn--primary" onclick="loginUser(event)">
+          Login
+        </button>
+        <p class="muted">
+          Don't have an account? <a href="register.html">Register</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
